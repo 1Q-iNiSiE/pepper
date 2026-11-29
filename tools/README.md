@@ -3,7 +3,7 @@
 | 작업 | 명령 |
 |---|---|
 | 테스트 | `python -m unittest discover -s tests` |
-| 버전 올리기 | `python tools/bump_version.py <주.부.수>` (addon.json·main.js 갱신). 마이너가 바뀌면 `CHANGELOG.md`에 `## 주.부` 항목 추가 |
+| 버전 올리기 | `python tools/bump_version.py <주.부.수>` (addon.json·main.js 갱신). 마이너가 바뀌면 `CHANGELOG.md`에 `## 주.부.수` 항목 추가 |
 | 확장 사전 다시 만들기 | `python tools/build_dict.py` (실제로 내려받아 다시 만듦) |
 | 빌드 | `python package.py` → `dist/pepper-<버전>.zip` |
 

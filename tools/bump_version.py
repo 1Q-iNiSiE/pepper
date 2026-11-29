@@ -45,8 +45,8 @@ def main() -> int:
     print(f"{old} → {new}: addon.json, static/main.js 갱신 완료")
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     minor = ".".join(new.split(".")[:2])
-    if not re.search(rf"^## {re.escape(minor)}\s*$", changelog, re.M):
-        print(f"⚠️  마이너 버전이 바뀌었습니다. CHANGELOG.md에 '## {minor}' 항목을 추가하세요. (패치 번호는 나열하지 않음)")
+    if not re.search(rf"^## {re.escape(minor)}(?:\.\d+)?\s*$", changelog, re.M):
+        print(f"⚠️  마이너 버전이 바뀌었습니다. CHANGELOG.md에 '## {new}' 항목을 추가하세요.")
     return 0
 
 

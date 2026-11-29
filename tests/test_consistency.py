@@ -35,9 +35,9 @@ class VersionTest(unittest.TestCase):
         self.assertTrue(README.startswith("## 하는 일"))
 
     def test_changelog_top_entry(self):
-        # CHANGELOG는 제목 없이 '## 주.부' 단위로만 묶고, 맨 위가 현재 마이너 버전이어야 한다
+        # CHANGELOG는 제목 없이 '## 주.부.수' 항목으로만 묶고, 맨 위가 현재 버전과 같은 마이너여야 한다
         self.assertTrue(CHANGELOG.startswith("## "))
-        m = re.search(r"^## (\d+\.\d+)\s*$", CHANGELOG, re.M)
+        m = re.search(r"^## (\d+\.\d+)(?:\.\d+)?\s*$", CHANGELOG, re.M)
         self.assertIsNotNone(m)
         self.assertEqual(m.group(1), ".".join(VERSION.split(".")[:2]), "CHANGELOG.md 맨 위 항목이 현재 마이너 버전이어야 합니다.")
 
