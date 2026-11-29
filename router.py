@@ -208,7 +208,7 @@ def _variant_rows(chars: List[str]) -> Dict[str, sqlite3.Row]:
 
 
 def _variant_list(row: sqlite3.Row | None) -> List[Dict[str, str]]:
-    """[{char: '学', kind: '간체·신자체'}, {char: '斈', kind: '이체'}] — 같은 글자는 종류를 합침"""
+    """[{char: '学', kind: '간체·신자체'}, {char: '斈', kind: '이체'}] - 같은 글자는 종류를 합침"""
     if row is None:
         return []
     kinds: Dict[str, List[str]] = {}
@@ -287,7 +287,7 @@ def build_compact_dict() -> Dict[str, Any]:
     _CACHED_COMPACT = {
         "version": _addon_version(),
         "chars": chars,
-        # 이체자: {한자: [trad, jold, simp, jnew, other]} — main.js가 정자 대체·이체자 줄에 씀
+        # 이체자: {한자: [trad, jold, simp, jnew, other]} - main.js가 정자 대체·이체자 줄에 씀
         "variants": {r["hanja"]: [r["trad"], r["jold"], r["simp"], r["jnew"], r["other"]]
                      for r in _ext_query("SELECT * FROM variants")},
         "compounds": {
@@ -467,7 +467,7 @@ def _library_data_dir(create: bool = True) -> Path | None:
     for getter in (lambda: Path(sdk.library_dir()) / "data", lambda: sdk.library_data_dir()):
         try:
             d = Path(getter())
-        except Exception:  # noqa: BLE001 — 메서드가 없거나 내부에서 실패
+        except Exception:  # noqa: BLE001 - 메서드가 없거나 내부에서 실패
             continue
         if create:
             d.mkdir(parents=True, exist_ok=True)
@@ -511,7 +511,7 @@ def _save_list(name: str, items: List[Dict[str, Any]]) -> None:
 
 
 def _write_json_list(f: Path, items: List[Dict[str, Any]]) -> None:
-    """임시 파일에 쓴 뒤 바꿔치기 — 저장 도중 앱이 꺼져도 파일이 깨지지 않음.
+    """임시 파일에 쓴 뒤 바꿔치기 - 저장 도중 앱이 꺼져도 파일이 깨지지 않음.
     Windows에서 동기화 프로그램(Google Drive 등)이나 백신이 파일을 잡고 있으면 바꿔치기가
     거부되므로(PermissionError), 잠깐씩 다시 시도한 뒤 그래도 안 되면 직접 씀."""
     data = json.dumps(items, ensure_ascii=False, indent=2)
@@ -540,7 +540,7 @@ def _storage_guard(fn):
             attrs = "?"
         raise HTTPException(
             status_code=500,
-            detail=f"서재 데이터를 쓰지 못했습니다 ({type(e).__name__}: {e}) [sdk: {type(sdk).__name__} — {attrs}]",
+            detail=f"서재 데이터를 쓰지 못했습니다 ({type(e).__name__}: {e}) [sdk: {type(sdk).__name__} - {attrs}]",
         )
 
     if inspect.iscoroutinefunction(fn):

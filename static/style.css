@@ -1,5 +1,5 @@
 /**
- * Paperdana 페퍼: 簡易字典 — 팝업 스타일시트
+ * Paperdana 페퍼: 簡易字典 - 팝업 스타일시트
  *
  * - 논문 독서를 방해하지 않도록 과도한 강조색이나 두꺼운 테두리를 배제합니다.
  * - PDF 리더 전체화면/모달 레이어(#readerPdfPane 등) 위에서도 가려지지 않도록
@@ -8,7 +8,7 @@
  */
 
 /* 서체: 한글 UI는 코어 본문 서체(--font-sans)를 물려받고, 한자 표제·한자어·이체자는 코어 명조 스택(--font-serif)
- * — 획 많은 한자를 크게 보여도 뭉개지지 않음 (코어 팀 안내, static/css/base.css). 변수가 없을 때를 위한 대체 서체 포함 */
+ * - 획 많은 한자를 크게 보여도 뭉개지지 않음 (코어 팀 안내, static/css/base.css). 변수가 없을 때를 위한 대체 서체 포함 */
 .addon-pepper-char-glyph,
 .addon-pepper-word,
 .addon-pepper-var-glyph {
@@ -42,7 +42,7 @@
   max-height: min(420px, calc(100vh - 24px));
 }
 
-/* 코어 플로팅 텍스처(한지 질감 등) — 코어 .toast::before와 같은 규칙.
+/* 코어 플로팅 텍스처(한지 질감 등) - 코어 .toast::before와 같은 규칙.
  * data-texture / data-texture-floating 속성은 <html>에 붙음.
  * 코어가 .paperdana-floating-surface 공용 클래스를 제공한 뒤에는 main.js가 팝업에 붙인
  * 그 클래스로도 같은 텍스처가 입혀짐 (두 규칙이 같은 ::before를 같은 값으로 그리므로 중복되지 않음). */

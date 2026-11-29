@@ -45,7 +45,7 @@ class LibraryDirOnlySdk(NoDirSdk):
 
 
 class BareSdk:
-    """설정 저장소도 없는 SDK — 저장이 불가능하면 진단 정보를 담아 실패해야 함"""
+    """설정 저장소도 없는 SDK - 저장이 불가능하면 진단 정보를 담아 실패해야 함"""
     def router(self):
         return None
 
@@ -109,7 +109,7 @@ class FallbackTest(unittest.TestCase):
         detail = str(getattr(ctx.exception, "detail", ""))
         self.assertEqual(getattr(ctx.exception, "status_code", None), 500)
         self.assertIn("AttributeError", detail)
-        self.assertIn("sdk: BareSdk — router", detail)
+        self.assertIn("sdk: BareSdk - router", detail)
 
     def test_uninstall_without_dir_api_clears_settings(self):
         hooks = load("hooks")

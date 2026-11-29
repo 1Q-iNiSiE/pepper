@@ -63,7 +63,7 @@ class FakeSdk:
         return self._data_dir.parent
 
     def library_data_dir(self, create: bool = True) -> Path:
-        """가이드 §4에 적혀 있던 이름. 코어에 별칭으로 추가 예정 — 여기서는 library_dir()/data와 같은 곳"""
+        """가이드 §4에 적혀 있던 이름. 코어에 별칭으로 추가 예정 - 여기서는 library_dir()/data와 같은 곳"""
         return self._data_dir
 
 

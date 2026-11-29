@@ -8,9 +8,9 @@
   내려받은 파일은 OS 임시 폴더(pepper_sources/)에 캐시합니다.
 
 출처와 라이선스
-- libhangul data/hanja/hanja.txt — 3-Clause BSD, Copyright (c) 2005, 2006 Choe Hwanjin
+- libhangul data/hanja/hanja.txt - 3-Clause BSD, Copyright (c) 2005, 2006 Choe Hwanjin
   → 확장 한자(훈·음), 한자어 독음
-- Unicode Unihan Database 18.0.0 — Unicode License v3, © Unicode, Inc.
+- Unicode Unihan Database 18.0.0 - Unicode License v3, © Unicode, Inc.
   → 모든 한자의 부수(kRSUnicode)·총획수(kTotalStrokes), 확장 한자의 영어 뜻(kDefinition),
     이체자(kTraditionalVariant·kSimplifiedVariant·kJapaneseOld/NewVariant·kSemanticVariant·kZVariant)
 """
@@ -129,7 +129,7 @@ VARIANT_FIELDS = {
 
 
 def load_variants(path: Path) -> dict[str, dict[str, str]]:
-    """{한자: {'trad': '學', 'jold': '', 'simp': '', 'jnew': '', 'other': '斈'}} — BMP 한자만, 자기 자신 제외"""
+    """{한자: {'trad': '學', 'jold': '', 'simp': '', 'jnew': '', 'other': '斈'}} - BMP 한자만, 자기 자신 제외"""
     out: dict[str, dict[str, str]] = {}
     with zipfile.ZipFile(path) as z:
         for line in z.read("Unihan_Variants.txt").decode("utf-8").splitlines():

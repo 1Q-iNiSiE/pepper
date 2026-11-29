@@ -159,7 +159,7 @@ class DictTest(unittest.TestCase):
             self.assertEqual((tup[0], tup[1], tup[-1]), (src["hun"], src["eum"], src["meaning"]), k)
             if src.get("strokes"):
                 self.assertEqual(tup[3], src["strokes"], k)
-        # 0.2.8부터 한자어 뜻풀이 샘플(27개)을 빼서 다듬은 한자어는 없음 — 한자어는 확장 사전의 독음만
+        # 0.2.8부터 한자어 뜻풀이 샘플(27개)을 빼서 다듬은 한자어는 없음 - 한자어는 확장 사전의 독음만
         self.assertEqual(d["compounds"], {})
         c = router.lookup_hanja(q="實事求是")["compounds"][0]
         self.assertEqual((c["word"], c["reading"], c["meaning"]), ("實事求是", "실사구시", ""))

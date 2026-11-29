@@ -1,10 +1,10 @@
 /*!
- * 페퍼: 簡易字典 (pepper v0.3.11) — MIT License, Copyright (c) 2026 다나 & 페퍼
+ * 페퍼: 簡易字典 (pepper v0.3.11) - MIT License, Copyright (c) 2026 다나 & 페퍼
  * Hanja dictionary data (data/hanja_db.json, served via /dict) derived from libhangul (data/hanja/hanja.txt):
  * Copyright (c) 2005, 2006 Choe Hwanjin. All rights reserved. (3-Clause BSD License)
  */
 /**
- * Paperdana 페퍼: 簡易字典 (pepper) — 프론트엔드 모듈 (API v1)
+ * Paperdana 페퍼: 簡易字典 (pepper) - 프론트엔드 모듈 (API v1)
  *
  * 핵심 설계 및 결함 방지 아키텍처:
  * 1. 메인 화면 우측 사이드바(right_rail)와 PDF 리더 상단 툴바(reader_toolbar) 양쪽 모두에 진입점을 등록합니다.
@@ -28,7 +28,7 @@ const __PEPPER_CJK_RE = new RegExp('[\\u2E80-\\u2FD5\\u3400-\\u4DBF\\u4E00-\\u9F
 // 사전 데이터: __pepperLoadDict()가 백엔드 /dict에서 받아 채웁니다 (원본: data/hanja_db.json)
 let __PEPPER_CHARS = null;
 let __PEPPER_COMPOUNDS = null;
-let __PEPPER_VARIANTS = {}; // {한자: [trad, jold, simp, jnew, other]} — router._resolve_chars와 같은 규칙
+let __PEPPER_VARIANTS = {}; // {한자: [trad, jold, simp, jnew, other]} - router._resolve_chars와 같은 규칙
 let __pepperDictPromise = null;
 
 let __pepperLookupSeq = 0; // 드래그 조회 순번: 늦게 온 응답이 새 팝업을 덮지 않게 함
@@ -92,7 +92,7 @@ let __pepperLastAt = 0;
 let __pepperPointerX = 320;
 let __pepperPointerY = 180;
 let __pepperPointerDown = false;
-let __pepperLastDown = null; // { target, time } — 검색 팝업을 누른 버튼 옆에 띄우는 데 씀
+let __pepperLastDown = null; // { target, time } - 검색 팝업을 누른 버튼 옆에 띄우는 데 씀
 let __pepperSelTimer = null;
 let __pepperCachedDragSel = null;
 let __pepperDragArmed = false; // 실제 본문 드래그/선택 제스처가 시작되었을 때만 true
@@ -132,7 +132,7 @@ function __pepperCharFromTuple(ch, entry) {
   };
 }
 
-// 이체자 목록: [{char, kind}] — 같은 글자는 종류를 합침 (router._variant_list와 같음)
+// 이체자 목록: [{char, kind}] - 같은 글자는 종류를 합침 (router._variant_list와 같음)
 function __pepperVariantList(ch) {
   const row = __PEPPER_VARIANTS[ch];
   if (!row) return [];
@@ -456,12 +456,12 @@ async function __pepperToggleVocab(entry, paperOverride, onRevert) {
   return !saved;
 }
 
-// 실패 응답의 원인 (FastAPI HTTPException의 detail) — 없으면 'HTTP 500'
+// 실패 응답의 원인 (FastAPI HTTPException의 detail) - 없으면 'HTTP 500'
 async function __pepperErrorText(res) {
   if (!res) return '응답 없음';
   try {
     const body = await res.json();
-    if (body && body.detail) return `HTTP ${res.status} — ${typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)}`;
+    if (body && body.detail) return `HTTP ${res.status} - ${typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail)}`;
   } catch (_err) {
     // JSON이 아님
   }
@@ -919,7 +919,7 @@ function __pepperRenderLookupContent(targetContainer, rawText, data, opts) {
     </div>
   `;
   }).join('');
-  // 漢字 수첩에는 글자만 담음 (한자어 줄에는 ☆ 없음 — 한자어는 독음 참고용)
+  // 漢字 수첩에는 글자만 담음 (한자어 줄에는 ☆ 없음 - 한자어는 독음 참고용)
 
   const charHtml = characters.map((ch, hi) => {
     const rawRad = ch.radical && ch.radical !== '-' ? String(ch.radical) : '';
