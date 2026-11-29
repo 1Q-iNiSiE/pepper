@@ -1,0 +1,23 @@
+{
+  "id": "pepper",
+  "name": "페퍼: 簡易字典",
+  "version": "0.3.11",
+  "description": "한자를 드래그하면 뜻과 음을 알려줍니다.",
+  "icon": "icon.png",
+  "author": "다나 & 페퍼",
+  "license": "MIT",
+  "repository": "https://github.com/1Q-iNiSiE/pepper",
+  "api_version": 1,
+  "entries": {
+    "right_rail": {
+      "icon": "icon.png",
+      "label": "페퍼: 簡易字典"
+    },
+    "reader_toolbar": {
+      "icon": "icon.png",
+      "label": "페퍼: 簡易字典",
+      "tooltip": "페퍼: 簡易字典"
+    }
+  },
+  "has_settings": true
+}

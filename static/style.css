@@ -1,0 +1,620 @@
+/**
+ * Paperdana 페퍼: 簡易字典 — 팝업 스타일시트
+ *
+ * - 논문 독서를 방해하지 않도록 과도한 강조색이나 두꺼운 테두리를 배제합니다.
+ * - PDF 리더 전체화면/모달 레이어(#readerPdfPane 등) 위에서도 가려지지 않도록
+ *   position: fixed 및 최상위 z-index(2147483647)를 적용합니다.
+ * - 모든 선택자는 .addon-pepper-* 네임스페이스를 준수합니다.
+ */
+
+/* 서체: 한글 UI는 코어 본문 서체(--font-sans)를 물려받고, 한자 표제·한자어·이체자는 코어 명조 스택(--font-serif)
+ * — 획 많은 한자를 크게 보여도 뭉개지지 않음 (코어 팀 안내, static/css/base.css). 변수가 없을 때를 위한 대체 서체 포함 */
+.addon-pepper-char-glyph,
+.addon-pepper-word,
+.addon-pepper-var-glyph {
+  font-family: var(--font-serif, 'Noto Serif CJK KR', 'Noto Serif KR', 'KoPubWorld Batang', 'AppleMyungjo', 'Batang', serif);
+}
+
+.addon-pepper-popover {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+  width: 296px;
+  max-width: calc(100vw - 24px);
+  max-height: min(340px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-secondary, #073642);
+  border: 1px solid var(--border-color, rgba(147, 161, 161, 0.28));
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  color: var(--text-primary, #839496);
+  font-size: 12px;
+  line-height: 1.45;
+  box-sizing: border-box;
+  user-select: text;
+}
+
+.addon-pepper-popover.is-reader-panel {
+  width: 324px;
+  max-height: min(420px, calc(100vh - 24px));
+}
+
+/* 코어 플로팅 텍스처(한지 질감 등) — 코어 .toast::before와 같은 규칙.
+ * data-texture / data-texture-floating 속성은 <html>에 붙음.
+ * 코어가 .paperdana-floating-surface 공용 클래스를 제공한 뒤에는 main.js가 팝업에 붙인
+ * 그 클래스로도 같은 텍스처가 입혀짐 (두 규칙이 같은 ::before를 같은 값으로 그리므로 중복되지 않음). */
+[data-texture]:not([data-texture="none"]):not([data-texture-floating="off"]) .addon-pepper-popover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--bg-texture-image);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  /* 변수가 빠져 있을 때 calc가 무효가 되어 불투명도 1로 진하게 덮지 않도록 기본값 지정 */
+  opacity: calc(var(--bg-texture-opacity, 0) * var(--bg-texture-strength, 1));
+  mix-blend-mode: var(--bg-texture-blend, normal);
+}
+
+/* 내용이 텍스처(::before) 위로 올라오도록 */
+.addon-pepper-popover > * {
+  position: relative;
+  z-index: 1;
+}
+
+.addon-pepper-pop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.addon-pepper-comp {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle, var(--border-color, rgba(147, 161, 161, 0.18)));
+}
+
+.addon-pepper-comp-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.addon-pepper-word {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-bright, var(--text-primary, #93a1a1));
+}
+
+.addon-pepper-reading {
+  font-size: 12px;
+  color: var(--accent-blue, #268bd2);
+  font-weight: 500;
+}
+
+.addon-pepper-comp-tag {
+  font-size: 10.5px;
+  color: var(--text-secondary, #93a1a1);
+  border: 1px solid var(--border-subtle, var(--border-color, rgba(147, 161, 161, 0.3)));
+  border-radius: 4px;
+  padding: 0 4px;
+  line-height: 1.5;
+}
+
+.addon-pepper-meaning {
+  font-size: 11.5px;
+  color: var(--text-secondary, #93a1a1);
+}
+
+.addon-pepper-char-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addon-pepper-char-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.addon-pepper-char-glyph {
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--text-bright, var(--text-primary, #93a1a1));
+  min-width: 28px;
+  text-align: center;
+}
+
+.addon-pepper-char-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.addon-pepper-huneum {
+  font-size: 12.5px;
+  color: var(--text-primary, #839496);
+  margin-right: 6px;
+}
+
+.addon-pepper-huneum strong {
+  color: var(--accent-blue, #268bd2);
+  font-weight: 600;
+}
+
+.addon-pepper-rad {
+  font-size: 11px;
+  color: var(--text-muted, #586e75);
+}
+
+.addon-pepper-char-desc {
+  font-size: 11px;
+  color: var(--text-secondary, #93a1a1);
+  margin-top: 1px;
+}
+
+.addon-pepper-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 6px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-subtle, var(--border-color, rgba(147, 161, 161, 0.18)));
+}
+
+.addon-pepper-pop-foot.is-compact {
+  justify-content: flex-end;
+}
+
+.addon-pepper-foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.addon-pepper-foot-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.addon-pepper-foot-label {
+  font-size: 10.5px;
+  color: var(--text-muted, #586e75);
+}
+
+.addon-pepper-naver-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--text-secondary, #93a1a1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.addon-pepper-naver-link:hover {
+  color: var(--accent-blue, #268bd2);
+}
+
+.addon-pepper-search-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.addon-pepper-pop-workspace-host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.addon-pepper-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-primary, #839496);
+}
+
+.addon-pepper-workspace.is-inspector {
+  padding: 16px;
+}
+
+.addon-pepper-workspace.is-popover {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.addon-pepper-search-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.addon-pepper-quick-res {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.addon-pepper-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle, var(--border-color, rgba(147, 161, 161, 0.18)));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.addon-pepper-search-head.is-dragging {
+  cursor: grabbing;
+}
+
+.addon-pepper-search-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary, #839496);
+}
+
+.addon-pepper-pop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.addon-pepper-pop-toggle-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary, #93a1a1);
+}
+
+.addon-pepper-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted, #586e75);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.addon-pepper-close-btn:hover {
+  color: var(--text-primary, #839496);
+}
+
+.addon-pepper-search-bar {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 1px; /* 포커스 링이 잘리지 않도록 여유 확보 */
+}
+
+.addon-pepper-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.addon-pepper-input-sm {
+  flex: 1;
+  width: 100%;
+  font-size: 12px;
+  padding: 6px 26px 6px 8px;
+}
+
+.addon-pepper-search-clear {
+  position: absolute;
+  right: 6px;
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--text-muted, #586e75);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.addon-pepper-search-clear:hover {
+  color: var(--text-primary, #839496);
+}
+
+.addon-pepper-hint,
+.addon-pepper-empty {
+  font-size: 11.5px;
+  color: var(--text-muted, #586e75);
+  padding: 4px 0;
+}
+
+/* ── 설정 화면: 명사형 라벨 + i 툴팁, 박스 없는 접기. 색은 currentColor·테마 변수만 사용 ── */
+.pd-addon-settings { padding: 16px; display: flex; flex-direction: column; gap: 20px; }
+.pd-addon-group { display: flex; flex-direction: column; gap: 10px; }
+.pd-addon-group-header { padding-bottom: 8px; border-bottom: 1px solid var(--border-color, rgba(128, 128, 128, 0.25)); }
+.pd-addon-group-title { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+.pd-addon-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 14px; border-radius: 8px;
+  background: var(--bg-secondary, rgba(128, 128, 128, 0.06));
+  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.2));
+}
+.pd-addon-title { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.pd-addon-select { width: auto; min-width: 130px; font-size: 12px; padding: 5px 8px; }
+.pd-addon-subhead { font-size: 11.5px; font-weight: 700; color: var(--text-muted, #6b7280); padding: 6px 2px 2px; }
+.pd-addon-subhead-toggle { list-style: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; background: transparent; }
+.pd-addon-subhead-toggle::-webkit-details-marker { display: none; }
+.pd-addon-subhead-toggle .chev-up { display: none; }
+.pd-addon-details[open] .pd-addon-subhead-toggle .chev-down { display: none; }
+.pd-addon-details[open] .pd-addon-subhead-toggle .chev-up { display: inline-flex; }
+.pd-addon-details-body { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.pd-addon-tip {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; border-radius: 50%; font-size: 10px; font-weight: 700;
+  color: var(--text-muted, #6b7280); border: 1px solid rgba(128, 128, 128, 0.35); cursor: help;
+}
+.pd-addon-tip-bubble {
+  position: fixed; left: 0; top: 0; width: max-content; max-width: 230px; padding: 6px 8px;
+  border-radius: 6px; background: rgba(17, 24, 39, 0.94); color: #f9fafb;
+  font-size: 11px; font-weight: 400; line-height: 1.4; opacity: 0; pointer-events: none;
+  z-index: 100000; transition: opacity 0.1s;
+}
+.pd-addon-tip-bubble.is-on { opacity: 1; }
+
+/* ── 단어장 ── */
+.addon-pepper-star {
+  margin-left: auto;
+  flex-shrink: 0;
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  color: var(--text-secondary, #93a1a1);
+  opacity: 0.55;
+}
+
+.addon-pepper-star:hover,
+.addon-pepper-star:focus-visible {
+  opacity: 1;
+}
+
+.addon-pepper-star.is-saved {
+  color: var(--accent-yellow, #b58900);
+  opacity: 1;
+}
+
+.addon-pepper-star:disabled {
+  cursor: wait;
+}
+
+.addon-pepper-search-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.addon-pepper-vocab-open {
+  background: none;
+  border: 1px solid var(--border-color, rgba(147, 161, 161, 0.28));
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: var(--text-secondary, #93a1a1);
+  cursor: pointer;
+}
+
+.addon-pepper-vocab-open:hover {
+  color: var(--text-primary, #839496);
+}
+
+.addon-pepper-vocab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-primary, #839496);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.addon-pepper-workspace.is-popover .addon-pepper-vocab {
+  overflow: hidden;
+}
+
+.addon-pepper-workspace.is-popover .addon-pepper-vocab-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.addon-pepper-vocab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.addon-pepper-vocab-scope {
+  display: inline-flex;
+  border: 1px solid var(--border-color, rgba(147, 161, 161, 0.28));
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.addon-pepper-vocab-scope button,
+.addon-pepper-vocab-export {
+  background: none;
+  border: none;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text-secondary, #93a1a1);
+  cursor: pointer;
+}
+
+.addon-pepper-vocab-scope button.is-active {
+  background: var(--bg-secondary, #073642);
+  color: var(--text-bright, var(--text-primary, #93a1a1));
+  font-weight: 600;
+}
+
+.addon-pepper-vocab-scope button:disabled,
+.addon-pepper-vocab-export:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.addon-pepper-vocab-export {
+  border: 1px solid var(--border-color, rgba(147, 161, 161, 0.28));
+  border-radius: 6px;
+}
+
+.addon-pepper-vocab-meta {
+  font-size: 11px;
+  color: var(--text-secondary, #93a1a1);
+}
+
+.addon-pepper-vocab-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.addon-pepper-vocab-item {
+  position: relative;
+  padding: 8px 22px 8px 0;
+  border-bottom: 1px solid var(--border-subtle, var(--border-color, rgba(147, 161, 161, 0.18)));
+  cursor: pointer;
+}
+
+.addon-pepper-vocab-item:hover .addon-pepper-word {
+  color: var(--accent-blue, #268bd2);
+}
+
+.addon-pepper-vocab-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.addon-pepper-vocab-paper {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--text-secondary, #93a1a1);
+  opacity: 0.8;
+}
+
+.addon-pepper-vocab-del {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  background: none;
+  border: none;
+  font-size: 11px;
+  color: var(--text-secondary, #93a1a1);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.addon-pepper-vocab-del:hover {
+  opacity: 1;
+}
+
+/* ── 이체자 ── */
+.addon-pepper-char-via {
+  font-size: 11px;
+  color: var(--accent-blue, #268bd2);
+}
+
+.addon-pepper-char-var {
+  font-size: 10.5px;
+  color: var(--text-secondary, #93a1a1);
+  opacity: 0.85;
+}
+
+.addon-pepper-var-glyph {
+  font-size: 12.5px;
+  color: var(--text-primary, #839496);
+}
+
+/* ── 단어장 패널: 단어장 | 최근 탭 ── */
+.addon-pepper-vocab-views {
+  display: flex;
+  gap: 14px;
+  border-bottom: 1px solid var(--border-subtle, var(--border-color, rgba(147, 161, 161, 0.18)));
+}
+
+.addon-pepper-vocab-views button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 4px 0 6px;
+  margin-bottom: -1px;
+  font-size: 12.5px;
+  color: var(--text-secondary, #93a1a1);
+  cursor: pointer;
+}
+
+.addon-pepper-vocab-views button.is-active {
+  color: var(--text-bright, var(--text-primary, #93a1a1));
+  border-bottom-color: var(--accent-blue, #268bd2);
+  font-weight: 600;
+}
+
+.addon-pepper-vocab-clear {
+  background: none;
+  border: 1px solid var(--border-color, rgba(147, 161, 161, 0.28));
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text-secondary, #93a1a1);
+  cursor: pointer;
+}
+
+.addon-pepper-vocab-clear:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.addon-pepper-vocab-item .addon-pepper-star {
+  margin-left: 0;
+}

@@ -1,0 +1,32 @@
+name: CI
+
+# 수동 실행(workflow_dispatch)만 허용. 자동 실행을 켜려면 아래 주석을 해제할 것.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  #   tags: ["v*"]
+  # pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JS 문법 검사
+        run: node --check static/main.js
+
+      - name: 단위 테스트
+        run: python -m unittest discover -s tests -v
+
+      - name: 규격 검증 및 ZIP 빌드
+        run: python package.py

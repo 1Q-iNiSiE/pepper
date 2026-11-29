@@ -1,0 +1,15 @@
+# ── 로컬 작업물 (비공개 고정: 공개 저장소로 절대 넘기지 않음) ──
+tempimg01/
+.vscode/
+notes/
+scratch/
+research/
+*.local.*
+
+# ── 산출물 (이력에 쌓지 않음; 배포 ZIP은 GitHub Releases에 첨부) ──
+dist/
+*.zip
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
